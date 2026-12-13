@@ -41,6 +41,46 @@ longer in the loop.
 - Aileron — self-hosted in `assets/fonts/`. Headings, labels, and buttons.
 - DM Sans — loaded from Google Fonts. Body copy.
 
+Use only these weights. Aileron is the display typeface. DM Sans is the body
+and functional typeface.
+
+| Typeface | Weight        | Use                                                   |
+| -------- | ------------- | ----------------------------------------------------- |
+| Aileron  | Light (300)   | Secondary headings: supporting card titles, blog post titles |
+| Aileron  | Regular (400) | Page titles, section headings, primary program card titles   |
+| Aileron  | Bold (700)    | Hero title, prominent statements, Risks and Approach titles  |
+| DM Sans  | Regular (400) | Body text, nav links, metadata (tags, categories, dates)     |
+| DM Sans  | Bold (700)    | Emphasis, links, buttons, structural labels, active nav      |
+
+- Structural labels ("01", Our Mission, Past Events) use DM Sans 700, 15px, `#437FD5`.
+- Metadata (event tags, blog categories, dates, authors) uses DM Sans 400.
+- Nav labels reserve their bold width (`data-nav-label`), so the active state does not shift the layout.
+- Do not use semibold (600) or black (900) for either typeface.
+
+### Colors
+
+Use only the identity palette. Do not add near-duplicate shades.
+
+| Color     | Name        | Use                                                        |
+| --------- | ----------- | ---------------------------------------------------------- |
+| `#ECEDEF` | Paper       | Page background, event and blog cards                      |
+| `#FFFFFF` | White       | Cards, text on dark backgrounds                            |
+| `#0D030C` | Ink         | Primary text, dark buttons, the logo, button hover         |
+| `#2E2C3E` | Slate       | Secondary text, page titles, icons, dark panels            |
+| `#437FD5` | Blue        | Accent: structural labels, numbers, links, FAQ arrows      |
+| `#B7D0E8` | Light blue  | Section backgrounds, What We Organize circles, tags        |
+| `#CCCEF2` | Lavender    | Program cards, Programs hero, tags                         |
+| `#C3D4C7` | Sage        | Newsletter gradient, tags                                  |
+| `#A4B6B6` | Grey-green  | "Programs We Offer" background, bullets on dark panels     |
+| `#CCCBD6` | Grey-lilac  | Fallback tag color                                         |
+| `#C4C4C4` | Grey        | Fallback blog category color                               |
+
+Exceptions (keep as they are):
+
+- The About hero gradient (`#518BD3` → `#7397F1` → `#B7D0E8` → `#ECEDEF`).
+- The fade steps inside gradients, borders (`#DFE1E4`, `#BEC3CA`), and hover tints.
+- The About fellowship card hover shapes (`#A1C6EA`, `#C7C8F2`, `#BDCFC1`).
+
 ## Local Development
 
 Serve the repository root. Do not open `index.html` as a file, because the
