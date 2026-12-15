@@ -85,7 +85,7 @@ Use only the identity palette. Do not add near-duplicate shades.
 | `#437FD5` | Blue        | Accent: structural labels, numbers, links, FAQ arrows      |
 | `#B7D0E8` | Light blue  | Section backgrounds, What We Organize circles, tags        |
 | `#CCCEF2` | Lavender    | Program cards, Programs hero, tags                         |
-| `#C3D4C7` | Sage        | Newsletter gradient, tags                                  |
+| `#C3D4C7` | Sage        | Newsletter and What We Organize circle gradients, tags     |
 | `#A4B6B6` | Grey-green  | "Programs We Offer" background, bullets on dark panels     |
 | `#CCCBD6` | Grey-lilac  | Fallback for unknown event tags and blog categories (2 uses) |
 
