@@ -47,8 +47,8 @@ and functional typeface.
 | Typeface | Weight        | Use                                                   |
 | -------- | ------------- | ----------------------------------------------------- |
 | Aileron  | Light (300)   | Secondary headings: supporting card titles, blog post titles |
-| Aileron  | Regular (400) | Page titles, section headings, primary program card titles   |
-| Aileron  | Bold (700)    | Hero title, prominent statements, Risks and Approach titles  |
+| Aileron  | Regular (400) | Hero titles (Home, About), page titles, section headings, primary program card titles |
+| Aileron  | Bold (700)    | Prominent statements, Risks and Approach titles |
 | DM Sans  | Regular (400) | Body text, nav links, metadata (tags, categories, dates)     |
 | DM Sans  | Bold (700)    | Emphasis, links, buttons, structural labels, active nav      |
 
@@ -87,8 +87,7 @@ Use only the identity palette. Do not add near-duplicate shades.
 | `#CCCEF2` | Lavender    | Program cards, Programs hero, tags                         |
 | `#C3D4C7` | Sage        | Newsletter gradient, tags                                  |
 | `#A4B6B6` | Grey-green  | "Programs We Offer" background, bullets on dark panels     |
-| `#CCCBD6` | Grey-lilac  | Fallback tag color                                         |
-| `#C4C4C4` | Grey        | Fallback blog category color                               |
+| `#CCCBD6` | Grey-lilac  | Fallback for unknown event tags and blog categories (2 uses) |
 
 Exceptions (keep as they are):
 
