@@ -554,7 +554,7 @@
 
     <section style="position:relative;min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(96px,12vh,160px) clamp(24px,5vw,96px) clamp(96px,12vh,144px);overflow:hidden">
       <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
-        <div data-tides-layer style="position:absolute;inset:0;background:#B7D0E8;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.45) 18%,rgba(0,0,0,0.85) 36%,#000 56%,#000 100%),linear-gradient(90deg,rgba(0,0,0,0.34) 0%,rgba(0,0,0,0.46) 28%,rgba(0,0,0,0.72) 58%,#000 84%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.45) 18%,rgba(0,0,0,0.85) 36%,#000 56%,#000 100%),linear-gradient(90deg,rgba(0,0,0,0.34) 0%,rgba(0,0,0,0.46) 28%,rgba(0,0,0,0.72) 58%,#000 84%);mask-composite:intersect"><casi-tides style="width:100%;height:100%"></casi-tides></div>
+        <div data-tides-layer style="position:absolute;inset:0;background:#B7D0E8;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.45) 18%,rgba(0,0,0,0.85) 36%,#000 56%,#000 100%),linear-gradient(90deg,rgba(0,0,0,0.1) 0%,rgba(0,0,0,0.14) 32%,rgba(0,0,0,0.5) 60%,#000 87%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.45) 18%,rgba(0,0,0,0.85) 36%,#000 56%,#000 100%),linear-gradient(90deg,rgba(0,0,0,0.1) 0%,rgba(0,0,0,0.14) 32%,rgba(0,0,0,0.5) 60%,#000 87%);mask-composite:intersect"><casi-tides style="width:100%;height:100%"></casi-tides></div>
       </div>
       <div style="position:relative;z-index:1;max-width:736px">
         <h1 style="font-family:'Aileron','DM Sans',Helvetica,Arial,sans-serif;margin:0;font-size:clamp(36px,4.2vw,56px);font-weight:400;color:#2E2C3E;line-height:1;letter-spacing:0em;text-wrap:balance">Carnegie<br>AI Safety Initiative</h1>
@@ -1510,11 +1510,14 @@ class Component extends DCLogic {
     const key = this.props.gcalApiKey;
     if (!key) return;
     const base = "https://www.googleapis.com/calendar/v3/calendars/" + encodeURIComponent(this.gcalId) + "/events";
-    const common = "&singleEvents=true&orderBy=startTime&maxResults=40&key=" + encodeURIComponent(key);
+    const common = "&singleEvents=true&orderBy=startTime&key=" + encodeURIComponent(key);
     const now = new Date().toISOString();
+    // The API returns the oldest events first and cannot sort newest first.
+    // Ask for all past events, so the list (and the #events/<id> links that
+    // old event pages redirect to) reaches the most recent ones.
     Promise.all([
-      fetch(base + "?timeMin=" + now + common).then((r) => r.json()),
-      fetch(base + "?timeMax=" + now + common).then((r) => r.json())
+      fetch(base + "?timeMin=" + now + "&maxResults=40" + common).then((r) => r.json()),
+      fetch(base + "?timeMax=" + now + "&maxResults=2500" + common).then((r) => r.json())
     ]).then(([up, past]) => {
       const mapAll = (j) => ((j && j.items) || []).map((i) => this.mapGcal(i)).filter(Boolean);
       const upcoming = mapAll(up);
@@ -1529,9 +1532,9 @@ class Component extends DCLogic {
     { author: "Christina Li, Taeho Lee, and Anishka Jannu", title: "AI and Technofeudalism", cat: "AI Governance Op-Eds", blurb: "AI is a modern technology reinforcing a centuries-old playbook of feudalism, only this time in the digital space, by Christina Li, Taeho Lee, and Anishka Jannu.", date: "7/24/2026", img: "" },
     { author: "Taeho Lee", url: "https://carnegieaisafety.substack.com/p/llm-powered-drones-could-reverse", title: "LLM-Powered Drones Could Reverse the Democratization of Warfare", cat: "AI Governance Op-Eds", blurb: "How context-dependent, agentic LLM-powered drones could reconcentrate military power, by Taeho Lee.", date: "7/13/2026", img: "" },
     { author: "Taeho Lee", url: "https://carnegieaisafety.substack.com/p/how-geopolitics-creates-conscripted", title: "How Geopolitics Creates Conscripted Corporate Monsters", cat: "AI Governance Op-Eds", blurb: "Examining how geopolitical competition turns AI companies into conscripted corporate monsters through cycles of state coercion and control, by Taeho Lee.", date: "7/1/2026", img: "" },
-    { author: "Tomas Felipe Rubio Diaz and Hojun Jin", title: "Regional AI Hyperspecialization", cat: "AI Governance Op-Eds", blurb: "How smaller nations can stay strategically relevant by specializing in narrow, high-value AI capabilities, by Tomas Felipe Rubio Diaz and Hojun Jin.", date: "5/6/2026", img: "" },
+    { author: "Tomas Felipe Rubio Diaz and Hojun Jin", url: "https://carnegieaisafety.substack.com/p/regional-ai-hyperspecialization-how", title: "Regional AI Hyperspecialization", cat: "AI Governance Op-Eds", blurb: "How smaller nations can stay strategically relevant by specializing in narrow, high-value AI capabilities, by Tomas Felipe Rubio Diaz and Hojun Jin.", date: "5/6/2026", img: "" },
     { author: "Dorian Clay and Jessica Wen", url: "https://carnegieaisafety.substack.com/p/three-federal-liability-frameworks", title: "Three Federal Liability Frameworks", cat: "CASI Policy Hackathon Finalists", blurb: "Strict liability, negligence-based duty of care, and an industry-funded compensation model for AI-enabled consumer fraud, by Dorian Clay and Jessica Wen.", date: "5/4/2026", img: "assets/post-liability.png" },
-    { author: "Taeho Lee", title: "AI-Powered FRT and Civil Liberties", cat: "CASI Policy Hackathon Finalists", blurb: "A Fourth Amendment and Rawlsian ethics framework for permissible use of AI-powered facial recognition at the border, by Taeho Lee.", date: "5/6/2026", img: "assets/post-frt.png" },
+    { author: "Taeho Lee", url: "https://carnegieaisafety.substack.com/p/a-fourth-amendment-and-rawlsian-ethics", title: "AI-Powered FRT and Civil Liberties", cat: "CASI Policy Hackathon Finalists", blurb: "A Fourth Amendment and Rawlsian ethics framework for permissible use of AI-powered facial recognition at the border, by Taeho Lee.", date: "5/6/2026", img: "assets/post-frt.png" },
     { author: "Mateo Ruiz-Leal", url: "https://carnegieaisafety.substack.com/p/addressing-the-epidemic-of-ai-voice", title: "AI Voice-Cloning Fraud", cat: "CASI Policy Hackathon Finalists", blurb: "Know Your Deployer (KYD), conditional cost-shifting, and a hybrid BSA-TILA model for agentic AI platforms, by Mateo Ruiz-Leal.", date: "5/2/2026", img: "assets/photo-3.jpg" },
     { author: "Jong Hyun Son and Soomin Seo", url: "https://carnegieaisafety.substack.com/p/the-ai-creator-compensation-and-licensing", title: "AICCLA", cat: "CASI Policy Hackathon Finalists", blurb: "A proposed AI Creator Compensation and Licensing Act: blanket licensing, royalty tiers, a federal registry, and safe harbor, by Jong Hyun Son and Soomin Seo.", date: "5/2/2026", img: "assets/photo-4.jpg" },
     { url: "https://carnegieaisafety.substack.com/p/aaai-26-recap", author: "Xuning Ying", title: "AAAI-26 Recap", cat: "Member Reflections", blurb: "Presenting AI safety research on jailbreaking and chain-of-thought patterns at AAAI-26.", date: "4/24/2026", img: "assets/post-aaai.png" }
@@ -1783,14 +1786,26 @@ class Component extends DCLogic {
     this.setState({ page: "descriptions", post: 0 });
     this.syncHash("descriptions");
     window.scrollTo(0, 0);
-    if (!id) return;
-    let tries = 0;
-    const t = setInterval(() => {
-      const el = document.getElementById(id);
-      if (el) { el.scrollIntoView({ block: "start" }); clearInterval(t); }
-      if (++tries > 60) clearInterval(t);
-    }, 50);
+    this.scrollToSection(id);
   };
+
+  scrollToSection(id) {
+    if (!id) return;
+    clearInterval(this._descT);
+    let tries = 0;
+    this._descT = setInterval(() => {
+      const el = document.getElementById(id);
+      if (el) { el.scrollIntoView({ block: "start" }); clearInterval(this._descT); }
+      if (++tries > 60) clearInterval(this._descT);
+    }, 50);
+  }
+
+  // One program is linkable as #descriptions/<section id>. Old program
+  // pages redirect here, so keep these ids stable.
+  focusDesc() {
+    const parts = (window.location.hash || "").replace(/^#/, "").split("/");
+    if (parts[0] === "descriptions" && parts[1]) this.scrollToSection(parts[1]);
+  }
 
   assetUrl(path) {
     if (!path) return "";
@@ -2003,10 +2018,12 @@ class Component extends DCLogic {
     const fromHash = this.pageFromHash();
     if (fromHash && fromHash !== this.state.page) this.setState({ page: fromHash, post: 0 });
     this.focusEvent();
+    this.focusDesc();
     this._onHash = () => {
       const p = this.pageFromHash() || "home";
       if (p !== this.state.page) this.setState({ page: p, post: 0 });
       this.focusEvent();
+      this.focusDesc();
     };
     window.addEventListener("hashchange", this._onHash);
     this.initDesk();

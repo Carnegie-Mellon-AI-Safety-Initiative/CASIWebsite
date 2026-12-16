@@ -122,6 +122,26 @@ python3 -m http.server 4399
   The template also accepts a `gcalApiKey` prop for the Google Calendar API.
 - Contact email: casi@andrew.cmu.edu
 
+## Old URLs
+
+Do not break a URL that the site published before. Other sites, emails, and
+posters link to these URLs.
+
+- Keep every old page file (for example `policy-hackathon-s26.html`). Each one
+  is a small redirect page. It sets the target in four places: the `canonical`
+  link, the `meta refresh`, the `location.replace` script, and the fallback link.
+- Send each old URL to the most specific new location, not to a general screen:
+  - An event: `/#events/<Google Calendar event id>`.
+  - A program: `/#descriptions/<section id>` (`ai-alignment`, `ai-governance`).
+  - A blog post: its Substack post URL.
+- Before you remove or rename a page, a screen key, a section `id`, or an
+  asset path, add a redirect for the old location. Then update the redirect
+  pages that point to it.
+- Do not change the screen keys in `pageKeys` or the program section ids.
+  Redirect pages depend on them.
+- When you add a new page or a new linkable location, treat its URL as
+  permanent.
+
 ## Notes
 
 - `design_handoff_casi_website/` holds the original design bundle and the
